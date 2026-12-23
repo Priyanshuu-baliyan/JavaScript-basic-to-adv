@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>No Junk Food - Healthy Meal</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    const greetWorld = function(str){
+        // const date = new Date().toLocaleDateString();
+        console.log(str, Date.now());
+    }
+
+    let intervalId = null;
+
+    document.querySelector('#start').addEventListener('click', function(){
+        if(!intervalId){
+            intervalId =  setInterval(greetWorld, 1000, "Welcome in Js World"); // func ref, 1000 : 1 sec, "Welcome... : parameter value of func"
+        }
+    })
+
+    document.querySelector('#stop').addEventListener('click', function(){
+        clearInterval(intervalId);
+        intervalId = null;
+        console.log("Stopped");
+    })
+</script>
+</html>
